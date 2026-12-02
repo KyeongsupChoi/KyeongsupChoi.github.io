@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kyeongsup Choi | AI Engineer, Speaker, Community Leader, Hip Hop Artist</title>
+  <meta name="description" content="AI/ML Engineer specializing in LLM governance, ontology-grounded AI for manufacturing, and community leadership. freeCodeCamp Korea organizer since 2018.">
+  <link rel="stylesheet" href="src/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Sidebar Toggle Button -->
+  <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle navigation">
+    <span class="hamburger-line"></span>
+    <span class="hamburger-line"></span>
+    <span class="hamburger-line"></span>
+  </button>
+
+  <!-- Sidebar -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h2 class="sidebar-name">KYEONGSUP CHOI</h2>
+      <p class="sidebar-tagline">AI Engineer / Speaker / Community Leader / Hip Hop Artist</p>
+    </div>
+    <ul class="sidebar-nav">
+      <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+      <li><a href="#" class="nav-link" data-page="about">About</a></li>
+      <li><a href="#" class="nav-link" data-page="ai">AI / ML Engineering</a></li>
+      <li><a href="#" class="nav-link" data-page="speaking">Speaking</a></li>
+      <li><a href="#" class="nav-link" data-page="music">Music</a></li>
+      <li><a href="#" class="nav-link" data-page="community">Community</a></li>
+      <li><a href="#" class="nav-link" data-page="experience">Experience</a></li>
+      <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+    </ul>
+    <div class="sidebar-socials">
+      <a href="https://linkedin.com/in/kyeongsup-choi" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-link">LI</a>
+      <a href="#" aria-label="GitHub" class="social-link">GH</a>
+      <a href="#" aria-label="Meetup" class="social-link">MU</a>
+      <a href="#" aria-label="Discord" class="social-link">DC</a>
+    </div>
+  </nav>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+
+    <!-- HOME: Carousel -->
+    <section class="page page-home active" id="page-home">
+      <div class="carousel" id="carousel">
+        <div class="carousel-track" id="carouselTrack">
+
+          <div class="carousel-slide">
+            <div class="slide-image" style="background-image: url('src/images/slide1.jpg');">
+              <div class="slide-placeholder">AI</div>
+            </div>
+            <div class="slide-caption">
+              <span class="caption-label">LLM Governance &amp; Ontology</span>
+              <span class="caption-sub">Owning AI security and data grounding for 40-person manufacturing AI company</span>
+            </div>
+          </div>
+
+          <div class="carousel-slide">
+            <div class="slide-image" style="background-image: url('src/images/slide2.jpg');">
+              <div class="slide-placeholder">DEV</div>
+            </div>
+            <div class="slide-caption">
+              <span class="caption-label">Dev Korea Speaker</span>
+              <span class="caption-sub">3 AI talks in 2026, 100+ developers each</span>
+            </div>
+          </div>
+
+          <div class="carousel-slide">
+            <div class="slide-image" style="background-image: url('src/images/slide3.jpg');">
+              <div class="slide-placeholder">FCC</div>
+            </div>
+            <div class="slide-caption">
+              <span class="caption-label">freeCodeCamp Korea</span>
+              <span class="caption-sub">Organizer since 2018 -- 1,100 Meetup members, 850 on Discord</span>
+            </div>
+          </div>
+
+          <div class="carousel-slide">
+            <div class="slide-image" style="background-image: url('src/images/slide4.jpg');">
+              <div class="slide-placeholder">ML</div>
+            </div>
+            <div class="slide-caption">
+              <span class="caption-label">Smart Factory AI</span>
+              <span class="caption-sub">CNN chatter detection + XGBoost/LSTM ensemble on live sensor data</span>
+            </div>
+          </div>
+
+          <div class="carousel-slide">
+            <div class="slide-image" style="background-image: url('src/images/slide5.jpg');">
+              <div class="slide-placeholder">MFG</div>
+            </div>
+            <div class="slide-caption">
+              <span class="caption-label">Factory Floor to Production API</span>
+              <span class="caption-sub">Hardware to MySQL to Snowflake to Python -- 50M+ row pipelines</span>
+            </div>
+          </div>
+
+        </div>
+
+        <button class="carousel-btn carousel-btn-prev" id="prevBtn" aria-label="Previous slide">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button class="carousel-btn carousel-btn-next" id="nextBtn" aria-label="Next slide">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+
+        <div class="carousel-indicators" id="carouselIndicators"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="page page-content" id="page-about">
+      <div class="page-inner">
+        <h1 class="page-title">About</h1>
+        <div class="page-body">
+          <p class="lead">AI Engineer bridging factory data and LLMs. Data integrity, security, production microservices. Community leader and speaker.</p>
+
+          <p>AI Engineer with 4+ years building software for Korean manufacturing and smart-factory programs, including 2.5+ years in dedicated AI/ML roles. At eMoldino, I own LLM security, usage policy, and governance for the entire organization, and I design the ontology and data-integrity layer that grounds LLMs on user-entered and live manufacturing data, flowing from factory hardware through MySQL and Snowflake into Python.</p>
+
+          <p>I build and run 5 microservices and internal tools, drive POC-to-MVP iterations, contribute to a government research project with German PhD partners, and am on call for critical incidents. Before that, I delivered the anomaly-detection engine for a 500M KRW government smart-factory R&D contract.</p>
+
+          <p>Outside work, I have run freeCodeCamp Korea since 2018 and gave three talks on AI at Dev Korea in 2026, each to 100+ developers. A stint in overseas manufacturing sales gave me direct knowledge of how factories actually run. Fully bilingual in Korean and English (TOEIC 990).</p>
+
+          <div class="stats-row">
+            <div class="stat">
+              <span class="stat-number">4+</span>
+              <span class="stat-label">Years in Manufacturing Tech</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">8</span>
+              <span class="stat-label">Years Leading freeCodeCamp KR</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">3</span>
+              <span class="stat-label">AI Talks in 2026</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">5</span>
+              <span class="stat-label">Production Microservices</span>
+            </div>
+          </div>
+
+          <h2 class="section-heading">Languages</h2>
+          <div class="tag-cloud">
+            <span class="tag tag-accent">Korean (Native)</span>
+            <span class="tag tag-accent">English (TOEIC 990)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI / ML ENGINEERING -->
+    <section class="page page-content" id="page-ai">
+      <div class="page-inner">
+        <h1 class="page-title">AI / ML Engineering</h1>
+        <div class="page-body">
+          <p class="lead">From LLM governance and ontology design to anomaly detection on live sensor data.</p>
+
+          <div class="card-grid">
+            <div class="card">
+              <div class="card-icon">LLM</div>
+              <h3>LLM Governance &amp; Security</h3>
+              <p>Own LLM security, usage policy, model updates, and governance for the entire eMoldino organization (~40 people). Define approved tools, data-handling rules, and access controls.</p>
+            </div>
+            <div class="card">
+              <div class="card-icon">ONT</div>
+              <h3>Ontology &amp; Data Grounding</h3>
+              <p>Designed the ontology and data-integrity layer that grounds LLMs on user-entered and live manufacturing data, reducing inconsistent or hallucinated answers.</p>
+            </div>
+            <div class="card">
+              <div class="card-icon">PIP</div>
+              <h3>Data Pipeline &amp; Analytics</h3>
+              <p>Built and maintain the pipeline from factory hardware through MySQL into Snowflake and Python, powering analytics and predictive models on 50M+ row datasets.</p>
+            </div>
+          </div>
+
+          <h2 class="section-heading">Signature Projects</h2>
+          <div class="project-list">
+            <div class="project-item">
+              <span class="project-name">eMoldino LLM Platform</span>
+              <span class="project-desc">5 production microservices and internal tools, POC-to-MVP iterations, government research with German PhD partners</span>
+              <span class="project-tech">Python, Snowflake, MySQL, Docker</span>
+            </div>
+            <div class="project-item">
+              <span class="project-name">Smart Factory Anomaly Detection</span>
+              <span class="project-desc">CNN chatter detection from real-time electrical-current data + XGBoost/LSTM ensemble for a 500M KRW government R&D contract</span>
+              <span class="project-tech">TensorFlow, Scikit-learn, XGBoost, Flask API</span>
+            </div>
+            <div class="project-item">
+              <span class="project-name">Machine Vision PoC</span>
+              <span class="project-desc">Real-time image/video processing for a 300M KRW government project (EZGEO)</span>
+              <span class="project-tech">OpenCV, Deep Learning, Python</span>
+            </div>
+          </div>
+
+          <h2 class="section-heading">Skills</h2>
+          <div class="skills-columns">
+            <div class="skill-group">
+              <h3>LLM / GenAI</h3>
+              <div class="tag-cloud">
+                <span class="tag">LLM Governance</span>
+                <span class="tag">LLM Security</span>
+                <span class="tag">Ontology Design</span>
+                <span class="tag">Data Integrity</span>
+                <span class="tag">Model Updates</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h3>ML / DL</h3>
+              <div class="tag-cloud">
+                <span class="tag">TensorFlow</span>
+                <span class="tag">Scikit-learn</span>
+                <span class="tag">XGBoost</span>
+                <span class="tag">LSTM</span>
+                <span class="tag">CNN</span>
+                <span class="tag">Anomaly Detection</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h3>Data &amp; Platform</h3>
+              <div class="tag-cloud">
+                <span class="tag">Python</span>
+                <span class="tag">Pandas / NumPy</span>
+                <span class="tag">SQL</span>
+                <span class="tag">Snowflake</span>
+                <span class="tag">MySQL</span>
+                <span class="tag">Docker</span>
+                <span class="tag">Flask</span>
+                <span class="tag">Linux</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h3>Software Engineering</h3>
+              <div class="tag-cloud">
+                <span class="tag">Django</span>
+                <span class="tag">Java / Spring</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">OpenCV</span>
+                <span class="tag">Git</span>
+                <span class="tag">REST APIs</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h3>Domain</h3>
+              <div class="tag-cloud">
+                <span class="tag">Injection Molding / Tooling</span>
+                <span class="tag">CNC Machining</span>
+                <span class="tag">PPAP</span>
+                <span class="tag">ERP</span>
+                <span class="tag">Supply Chain</span>
+                <span class="tag">Smart Factory</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPEAKING -->
+    <section class="page page-content" id="page-speaking">
+      <div class="page-inner">
+        <h1 class="page-title">Speaking</h1>
+        <div class="page-body">
+          <p class="lead">Sharing knowledge on AI, developer careers, and the intersection of technology and education.</p>
+
+          <h2 class="section-heading">Dev Korea 2026</h2>
+          <div class="event-list">
+            <div class="event-item">
+              <div class="event-date">
+                <span class="event-month">SEP</span>
+                <span class="event-day">01</span>
+              </div>
+              <div class="event-info">
+                <h3>AI: The Fixed Origins, Current Trends, and How Developers Can Adapt</h3>
+                <p>Dev Korea -- 100+ attendees</p>
+                <p class="event-note">Developer-focused talk on career adaptation to AI</p>
+              </div>
+            </div>
+            <div class="event-item">
+              <div class="event-date">
+                <span class="event-month">OCT</span>
+                <span class="event-day">29</span>
+              </div>
+              <div class="event-info">
+                <h3>AI: Clarity Amongst Hype, Uncertainty, and Instability</h3>
+                <p>Dev Korea -- 100+ attendees</p>
+                <p class="event-note">Separating real AI capability from hype</p>
+              </div>
+            </div>
+            <div class="event-item">
+              <div class="event-date">
+                <span class="event-month">NOV</span>
+                <span class="event-day">&mdash;</span>
+              </div>
+              <div class="event-info">
+                <h3>AI in Schools: How to Teach, Learn, and Build with AI</h3>
+                <p>Dev Korea -- 100+ attendees</p>
+                <p class="event-note">Co-presented with Jinah</p>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="section-heading">Topics</h2>
+          <div class="tag-cloud">
+            <span class="tag">AI for Developers</span>
+            <span class="tag">LLM in Enterprise</span>
+            <span class="tag">Career Adaptation</span>
+            <span class="tag">AI in Education</span>
+            <span class="tag">Manufacturing AI</span>
+            <span class="tag">Community Building</span>
+          </div>
+
+          <div class="cta-section">
+            <p>Interested in having me speak at your event? I cover AI, developer career growth, community building, and industrial AI.</p>
+            <a href="#" class="btn" data-page-link="contact">Get in Touch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MUSIC -->
+    <section class="page page-content" id="page-music">
+      <div class="page-inner page-inner-music">
+        <h1 class="page-title">Music</h1>
+        <div class="page-body">
+          <p class="lead">HELIX -- 12 tracks. Where code meets culture.</p>
+
+          <!-- Album Hero: cover image -->
+          <div class="album-hero">
+            <img src="src/images/KakaoTalk_20261124_142258131.png" alt="HELIX -- 12 Tracks, 1 Out, 11 Loading" class="album-hero-img">
+          </div>
+
+          <!-- Single: Out Now -->
+          <div class="single-spotlight">
+            <div class="single-art">
+              <img src="src/images/KakaoTalk_20261124_142258131_02.png" alt="한잔따 -- HELIX feat. Jessica Ko -- Out Now" class="single-art-img">
+            </div>
+            <div class="single-info">
+              <span class="single-badge">OUT NOW</span>
+              <h2 class="single-title">한잔따</h2>
+              <p class="single-artist">HELIX feat. Jessica Ko</p>
+              <p class="single-desc">Track 01 / 12. The first single from the upcoming HELIX album. Available on Spotify, Apple Music, and YouTube.</p>
+              <div class="single-links">
+                <a href="#" class="btn">Spotify</a>
+                <a href="#" class="btn btn-outline">Apple Music</a>
+                <a href="#" class="btn btn-outline">YouTube</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full Tracklist -->
+          <h2 class="section-heading">Tracklist</h2>
+          <div class="tracklist-hero">
+            <img src="src/images/KakaoTalk_20261124_142258131_01.png" alt="HELIX full tracklist" class="tracklist-img">
+          </div>
+
+          <div class="tracklist">
+            <div class="track track-out">
+              <span class="track-num">01</span>
+              <span class="track-name">한잔따</span>
+              <span class="track-status track-status-out">OUT NOW</span>
+            </div>
+            <div class="track">
+              <span class="track-num">02</span>
+              <span class="track-name">건방진맨</span>
+              <span class="track-status">SOON</span>
+            </div>
+            <div class="track">
+              <span class="track-num">03</span>
+              <span class="track-name">Digital Ghost</span>
+              <span class="track-status">SOON</span>
+            </div>
+            <div class="track track-wip">
+              <span class="track-num">04</span>
+              <span class="track-name">Afterlife</span>
+              <span class="track-status track-status-wip">IN PROGRESS</span>
+            </div>
+            <div class="track">
+              <span class="track-num">05</span>
+              <span class="track-name">Sin or Feel</span>
+              <span class="track-status">SOON</span>
+            </div>
+            <div class="track">
+              <span class="track-num">06</span>
+              <span class="track-name">Summer in Mexico</span>
+              <span class="track-status">SOON</span>
+            </div>
+            <div class="track">
+              <span class="track-num">07</span>
+              <span class="track-name">Just Vibes</span>
+              <span class="track-status">SOON</span>
+            </div>
+            <div class="track">
+              <span class="track-num">08</span>
+              <span class="track-name">Misunderstood</span>
+              <span class="track-status">SOON</span>
+            </div>
+            <div class="track">
+              <span class="track-num">09</span>
+              <span class="track-name">Smoke</span>
+              <span class="track-status">SOON</span>
+            </div>
+            <div class="track">
+              <span class="track-num">10</span>
+              <span class="track-name">Ocean's Lullaby</span>
+              <span class="track-status">SOON</span>
+            </div>
+            <div class="track">
+              <span class="track-num">11</span>
+              <span class="track-name">Incarnum</span>
+              <span class="track-status">SOON</span>
+            </div>
+            <div class="track">
+              <span class="track-num">12</span>
+              <span class="track-name">Winter Song</span>
+              <span class="track-status">SOON</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMUNITY -->
+    <section class="page page-content" id="page-community">
+      <div class="page-inner">
+        <h1 class="page-title">Community</h1>
+        <div class="page-body">
+          <p class="lead">Eight years of building spaces where developers connect, learn, and grow.</p>
+
+          <div class="community-hero">
+            <div class="community-org">
+              <h2>freeCodeCamp Korea</h2>
+              <p class="community-role">Organizer / Admin -- 2018 to Present</p>
+            </div>
+          </div>
+
+          <div class="card-grid">
+            <div class="card">
+              <div class="card-icon">1,100</div>
+              <h3>Meetup Members</h3>
+              <p>Weekly in-person meetups (10-20 attendees) offering networking, career advice, and tech insights to developers in Korea.</p>
+            </div>
+            <div class="card">
+              <div class="card-icon">850</div>
+              <h3>Discord Members</h3>
+              <p>Moderating discussion on IT news, AI trends, careers, and life in Korea.</p>
+            </div>
+            <div class="card">
+              <div class="card-icon">2</div>
+              <h3>Sub-Chapters Launched</h3>
+              <p>Recruited and supported organizers to launch independent freeCodeCamp chapters in Busan and Ulsan.</p>
+            </div>
+          </div>
+
+          <h2 class="section-heading">Also Active With</h2>
+          <div class="project-list">
+            <div class="project-item">
+              <span class="project-name">Dev Korea</span>
+              <span class="project-desc">Speaker and volunteer. 3 AI talks in 2026, each to 100+ developers.</span>
+              <span class="project-tech">Speaking</span>
+            </div>
+            <div class="project-item">
+              <span class="project-name">CodeSeoul</span>
+              <span class="project-desc">Talks and volunteer contributions to the Seoul developer community.</span>
+              <span class="project-tech">Volunteer</span>
+            </div>
+          </div>
+
+          <blockquote class="testimonial">
+            "Eight years of consistency is the strongest counter to any question about commitment. Growing a community, recruiting organizers, and spinning out regional chapters are management skills in action."
+            <cite>-- Career Profile Note</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="page page-content" id="page-experience">
+      <div class="page-inner">
+        <h1 class="page-title">Experience</h1>
+        <div class="page-body">
+          <p class="lead">4+ years in manufacturing tech, 2.5+ years in dedicated AI/ML roles.</p>
+
+          <div class="timeline">
+
+            <div class="timeline-item timeline-current">
+              <div class="timeline-marker"></div>
+              <div class="timeline-content">
+                <div class="timeline-header">
+                  <h3>AI/ML Engineer</h3>
+                  <span class="timeline-company">eMoldino -- Seoul</span>
+                  <span class="timeline-date">Apr 2025 -- Present</span>
+                </div>
+                <ul class="timeline-bullets">
+                  <li>Own LLM security, usage policy, model updates, and governance for the entire ~40-person organization.</li>
+                  <li>Designed the ontology and data-integrity layer that grounds LLMs on user-entered and live manufacturing data.</li>
+                  <li>Built and maintain the data pipeline from factory hardware through MySQL into Snowflake and Python (50M+ rows).</li>
+                  <li>Develop and operate 5 production microservices and internal tools.</li>
+                  <li>Drive POC-to-MVP iterations, turning Product/Sales/Marketing requirements into technical specs.</li>
+                  <li>Engineering contributor to a government-funded research project with German PhD researchers; lead bilingual (KR/EN) coordination.</li>
+                  <li>On call for critical incidents: live sales-demo support, security incident response, urgent feature delivery.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-marker"></div>
+              <div class="timeline-content">
+                <div class="timeline-header">
+                  <h3>Overseas Business Sales Manager</h3>
+                  <span class="timeline-company">Donghae Machinery</span>
+                  <span class="timeline-date">Aug 2024 -- Mar 2025</span>
+                </div>
+                <ul class="timeline-bullets">
+                  <li>Managed PPAP documentation, RFQs, ERP master data, and EXW logistics for international clients including JLG.</li>
+                  <li>Gained direct knowledge of factory operations, supply chain, and manufacturing processes.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-marker"></div>
+              <div class="timeline-content">
+                <div class="timeline-header">
+                  <h3>Data Scientist</h3>
+                  <span class="timeline-company">Citek System</span>
+                  <span class="timeline-date">Mar 2023 -- Nov 2023</span>
+                </div>
+                <ul class="timeline-bullets">
+                  <li>Delivered the anomaly-detection engine for a 500M KRW government smart-factory R&D contract.</li>
+                  <li>Built a CNN that detects machining chatter from real-time electrical-current data.</li>
+                  <li>Developed an XGBoost + LSTM ensemble served through a Flask API.</li>
+                  <li>Kept the client on contract through project completion.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-marker"></div>
+              <div class="timeline-content">
+                <div class="timeline-header">
+                  <h3>Early Career: Software Engineering</h3>
+                  <span class="timeline-company">Multiple Companies</span>
+                  <span class="timeline-date">Oct 2020 -- Nov 2022</span>
+                </div>
+                <ul class="timeline-bullets">
+                  <li><strong>EZGEO</strong> (Jul-Nov 2022): Fullstack developer on a 300M KRW machine-vision government project. OpenCV, real-time image/video processing.</li>
+                  <li><strong>GSF System</strong> (Jan-Jun 2022): Associate researcher. Built dashboard MVP for a CES Innovation Award product line.</li>
+                  <li><strong>Haemilsoft</strong> (Mar-Sep 2021): Junior fullstack developer. Java/Spring MVC on 400M KRW SI contracts.</li>
+                  <li><strong>Freelance</strong> (Oct 2020 - Mar 2021): Frontend development, PayPal API integration.</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+
+          <h2 class="section-heading">Certifications</h2>
+          <div class="tag-cloud">
+            <span class="tag">DataCamp Data Science Certificate</span>
+            <span class="tag">TOEIC 990</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="page page-content" id="page-contact">
+      <div class="page-inner">
+        <h1 class="page-title">Contact</h1>
+        <div class="page-body">
+          <p class="lead">Let's connect -- whether it's about AI engineering, speaking, or community.</p>
+          <div class="contact-grid">
+            <div class="contact-info">
+              <div class="contact-item">
+                <h3>Speaking &amp; Events</h3>
+                <p>For conference talks, meetup presentations, and workshop requests.</p>
+              </div>
+              <div class="contact-item">
+                <h3>AI / Engineering</h3>
+                <p>For project collaboration, consulting, and job opportunities.</p>
+              </div>
+              <div class="contact-item">
+                <h3>Community</h3>
+                <p>freeCodeCamp Korea, Dev Korea, CodeSeoul, or starting a new chapter.</p>
+              </div>
+              <div class="contact-item">
+                <h3>Connect</h3>
+                <a href="https://linkedin.com/in/kyeongsup-choi" target="_blank" rel="noopener">LinkedIn</a>
+              </div>
+            </div>
+            <form class="contact-form" id="contactForm">
+              <input type="text" placeholder="Name" required>
+              <input type="email" placeholder="Email" required>
+              <select>
+                <option value="" disabled selected>What is this about?</option>
+                <option value="speaking">Speaking Engagement</option>
+                <option value="ai">AI / Engineering Collaboration</option>
+                <option value="job">Job Opportunity</option>
+                <option value="community">Community / freeCodeCamp</option>
+                <option value="other">Other</option>
+              </select>
+              <textarea placeholder="Your message..." rows="5" required></textarea>
+              <button type="submit" class="btn">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="src/js/main.js"></script>
+</body>
+</html>
