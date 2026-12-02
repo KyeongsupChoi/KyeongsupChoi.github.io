@@ -41,7 +41,7 @@
 
   // ========== Page Navigation ==========
 
-  function showPage(pageId) {
+  function showPage(pageId, updateHash) {
     pages.forEach(function (page) {
       page.classList.remove("active");
     });
@@ -61,6 +61,10 @@
       }
     });
 
+    if (updateHash !== false) {
+      window.location.hash = pageId === "home" ? "" : pageId;
+    }
+
     closeSidebar();
   }
 
@@ -78,6 +82,16 @@
       showPage(this.getAttribute("data-page-link"));
     });
   });
+
+  // Handle browser back/forward and direct hash URLs
+  function handleHash() {
+    var hash = window.location.hash.replace("#", "");
+    if (hash && document.getElementById("page-" + hash)) {
+      showPage(hash, false);
+    }
+  }
+
+  window.addEventListener("hashchange", handleHash);
 
   // ========== Carousel ==========
 
@@ -190,4 +204,5 @@
 
   buildIndicators();
   startAutoplay();
+  handleHash();
 })();
