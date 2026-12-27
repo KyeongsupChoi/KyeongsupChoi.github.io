@@ -6,7 +6,7 @@
 <title>COFFEE AI portfolio</title>
 <meta name="claude:search" content="A portfolio site for an AI engineer built around the acronym COFFEE: Clarity, Ontology, Fundamentals, Fluency, Expertise, Governance. It opens with an animation that highlights letters from each word to spell COFFEE, then shows a swipeable carousel with one slide per principle and footer links to LinkedIn, GitHub and music. The intro features a rotating 3D white coffee mug. Black and eigengrau palette with bright teal, mint and cyan accents, like a glowing terminal screen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#000;--bean:#16161d;--mocha:#0c4f3e;--crema:#14f2bd;--milk:#daffff;--cherry:#58fffd;--mint:#18f6c1;--ink:#daffff;--dim:#8fb3b1}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
@@ -103,6 +103,13 @@ header .disp em{font-style:normal;color:var(--crema)}
   <div class="disp">Kyeongsup Choi <em>· AI/ML Engineer</em></div>
   <div class="tabs" role="tablist" id="tabs" aria-label="COFFEE"></div>
   <button class="btn" id="replay">Replay intro</button>
+  <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+  <nav class="menu-p" id="menu" aria-label="Menu">
+    <button id="replay2">Replay intro</button>
+    <a href="https://www.linkedin.com/in/kyeongsup-choi" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/kyeongsupchoi" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.rapperhelix.com/" target="_blank" rel="noopener">Music</a>
+  </nav>
 </header>
 
 <style>
@@ -166,6 +173,199 @@ footer .in{display:flex;justify-content:center;margin-inline:auto;align-items:fl
   <p class="disc">I use minimal or no AI in my music and art but this site is entirely vibe-coded with AI because manually coding in Javascript is for masochists</p>
 </footer>
 
+<style>
+/* micro-interactions */
+.btn,.tab,.links a{position:relative;overflow:hidden;transition:transform .18s ease,background .25s,color .25s,border-color .25s,box-shadow .25s}
+.btn:hover,.links a:hover{transform:translateY(-2px);box-shadow:0 8px 20px -8px rgba(20,242,189,.6)}
+.tab:hover{transform:translateY(-2px)}
+.btn:active,.links a:active,.tab:active{transform:scale(.95)}
+.tab[aria-selected=true]{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.88)}100%{transform:none}}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.28;transform:scale(0);animation:rip .55s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.arw{transition:opacity .2s,background .2s,transform .2s}
+.arw:hover{transform:translateY(-50%) scale(1.12)}
+.arw:active{transform:translateY(-50%) scale(.9)}
+.arw.hit{opacity:1}
+#prev.hit svg{animation:nl .35s}#next.hit svg{animation:nr .35s}
+@keyframes nl{50%{transform:translateX(-5px)}}@keyframes nr{50%{transform:translateX(5px)}}
+.art .L{transition:transform .35s ease-out;transform:translate(calc(var(--mx,0)*18px),calc(var(--my,0)*18px))}
+.slide .copy>*{transition:opacity .45s ease,transform .45s ease}
+.slide:not(.cur) .copy>*{opacity:0;transform:translateY(14px)}
+.slide.cur .copy>:nth-child(2){transition-delay:.06s}.slide.cur .copy>:nth-child(3){transition-delay:.12s}.slide.cur .copy>:nth-child(4){transition-delay:.18s}.slide.cur .copy>:nth-child(5){transition-delay:.24s}
+.copy li::before{transition:transform .2s}
+.copy li:hover::before{transform:scale(1.7)}
+.chips span{transition:background .2s,color .2s,transform .2s;cursor:default}
+.chips span:hover{background:var(--crema);color:#000;transform:translateY(-2px)}
+.talk{transition:background .2s,transform .2s}
+.talk:hover{transform:translateY(-3px)}
+.talk .go{display:inline-block;transition:transform .2s}
+.talk:hover .go{transform:translateX(6px)}
+.links a:hover svg{animation:wig .45s}
+@keyframes wig{30%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}}
+</style>
+<style>
+/* easing system: ease-out for entrances, ease-in-out for state changes, spring for playful pops */
+:root{--eo:cubic-bezier(.22,1,.36,1);--eio:cubic-bezier(.65,0,.35,1);--spr:cubic-bezier(.34,1.56,.64,1)}
+#intro{transition:opacity .9s var(--eio),visibility .9s,transform .9s var(--eio)}
+#intro.gone{transform:scale(1.04)}
+header,section,footer{transition:opacity .8s var(--eo),transform .8s var(--eo)}
+section{transition-delay:.12s}footer{transition-delay:.24s}
+body.intro-on header,body.intro-on section,body.intro-on footer{opacity:0;transform:translateY(18px)}
+.words li{transition:opacity .7s var(--eo),transform .7s var(--eo)}
+.words span{transition:color .6s var(--eio),opacity .6s var(--eio)}
+.cup{transition:opacity .9s var(--eo),transform .9s var(--eo)}
+.coffee b{transition:opacity .45s var(--eo),transform .65s var(--spr)}
+.tab{transition:transform .25s var(--eo),background .4s var(--eio),color .4s var(--eio),border-color .3s,box-shadow .3s}
+.tab .x{transition:max-width .6s var(--eio)}
+.tab[aria-selected=true]{animation:pop .5s var(--spr)}
+.btn,.links a{transition:transform .25s var(--eo),background .3s var(--eio),color .3s var(--eio),border-color .3s,box-shadow .35s var(--eo)}
+.arw{transition:opacity .3s var(--eo),background .3s var(--eio),transform .3s var(--eo)}
+.art .L{transition:transform .7s var(--eo)}
+.slide .copy>*{transition:opacity .6s var(--eo),transform .6s var(--eo)}
+.chips span,.copy li::before,.talk,.talk .go{transition-timing-function:var(--eo)}
+.rip{animation-timing-function:var(--eo)}
+</style>
+<style>
+/* scroll-triggered reveals: only active when JS adds .rv-on, so content never stays hidden if scripts fail */
+.rv-on .rv{opacity:0;transform:translateY(14px);transition:opacity .7s var(--eo),transform .7s var(--eo);transition-delay:calc(var(--d,0)*70ms)}
+.rv-on .rv.seen{opacity:1;transform:none}
+header{transition:opacity .8s var(--eo),transform .8s var(--eo),box-shadow .4s var(--eio)}
+header.scrolled{box-shadow:0 1px 0 var(--mocha),0 12px 30px -14px rgba(20,242,189,.3)}
+.art .L{transform:translate(calc(var(--mx,0)*18px),calc(var(--my,0)*18px + var(--sy,0)*1px))}
+</style>
+<style>
+/* depth system: on black, depth reads through lighter raised surfaces, top-edge highlights and teal-tinted glows rather than drop shadows alone */
+:root{
+ --hl:inset 0 1px 0 rgba(218,255,255,.07);
+ --e1:var(--hl),0 1px 2px rgba(0,0,0,.7),0 4px 10px -4px rgba(0,0,0,.8);
+ --e2:var(--hl),0 2px 4px rgba(0,0,0,.6),0 12px 28px -10px rgba(0,0,0,.9),0 0 0 1px rgba(20,242,189,.08);
+ --e3:var(--hl),0 4px 8px rgba(0,0,0,.5),0 22px 48px -14px rgba(0,0,0,.95),0 0 32px -6px rgba(20,242,189,.35),0 0 0 1px rgba(20,242,189,.22)}
+body{background:radial-gradient(1100px 520px at 50% -8%,#0a1915 0%,#000 62%) fixed,#000}
+header{background:rgba(0,0,0,.82)}
+/* slides sit as one raised slab above the page */
+.wrap{margin-inline:max(2vw,8px)}
+.car{border-radius:22px;box-shadow:var(--e2)}
+.slide{position:relative}
+.art{box-shadow:inset 0 -60px 90px -50px rgba(0,0,0,.35),inset 40px 40px 80px -40px rgba(255,255,255,.12)}
+.art::before{content:"";position:absolute;width:46%;aspect-ratio:1;border-radius:50%;left:-12%;bottom:-14%;background:currentColor;opacity:.05}
+.art .L{text-shadow:0 2px 0 rgba(0,0,0,.12),0 14px 26px rgba(0,0,0,.28),0 40px 70px rgba(0,0,0,.22)}
+.art .w{text-shadow:0 1px 8px rgba(0,0,0,.18)}
+.copy{background:linear-gradient(180deg,#1b1b24 0%,var(--bean) 38%,#111117 100%);box-shadow:var(--hl),-28px 0 46px -24px rgba(0,0,0,.85);position:relative;z-index:1}
+.chips span{box-shadow:var(--e1)}
+.chips span:hover{box-shadow:var(--e2)}
+.talk{background:linear-gradient(180deg,#0f5c48,var(--mocha));box-shadow:var(--e2)}
+.talk:hover{background:linear-gradient(180deg,#127259,#0e5a46);box-shadow:var(--e3)}
+.tab[aria-selected=true]{box-shadow:var(--hl),0 6px 18px -6px rgba(20,242,189,.55),0 0 0 1px rgba(218,255,255,.25) inset}
+.arw{box-shadow:var(--e2)}
+.arw:hover{box-shadow:var(--e3)}
+.btn{box-shadow:var(--e1)}
+.btn:hover{box-shadow:var(--e3)}
+.links a{box-shadow:var(--e1)}
+.links a:hover{box-shadow:var(--e3)}
+footer{background:linear-gradient(180deg,#1a1a22,var(--bean));box-shadow:inset 0 18px 30px -18px rgba(0,0,0,.9),var(--hl)}
+.coffee b{text-shadow:0 4px 0 rgba(0,0,0,.4),0 0 24px rgba(20,242,189,.35)}
+.coffee b:last-child{text-shadow:0 4px 0 rgba(0,0,0,.4),0 0 24px rgba(88,255,253,.4)}
+.dim .words .h{text-shadow:0 0 18px rgba(20,242,189,.35)}
+</style>
+<style>
+/* type hierarchy: display letter > headline > lead > body > meta, each step separated by size, weight and colour */
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss01'}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+header .disp{font-size:18px;font-weight:800;letter-spacing:-.01em}
+header .disp em{font:500 15px Inter,sans-serif;color:var(--dim);letter-spacing:0}
+.words{letter-spacing:-.035em}
+.art .L{letter-spacing:-.06em}
+.art .w{font-size:clamp(20px,2.6vw,30px);font-weight:800;letter-spacing:-.02em}
+.copy{gap:0}
+.copy h2{font-size:clamp(30px,3.8vw,46px);font-weight:900;letter-spacing:-.025em;line-height:1.04;max-width:20ch;color:var(--milk)}
+.copy>p{margin-top:16px;font-size:clamp(17px,1.4vw,19px);line-height:1.55;font-weight:400;color:#b8d3d1;max-width:58ch}
+.copy ul{margin-top:26px;gap:14px;padding-top:22px;border-top:1px solid rgba(218,255,255,.08)}
+.copy li{font-size:16px;line-height:1.55;color:#cfe6e5}
+.copy li strong{color:var(--milk);font-weight:700}
+.chips{margin-top:24px}
+.chips span{font-size:13px;font-weight:600;letter-spacing:.01em}
+.talk{margin-top:24px}
+.talk .k{font-size:13px;font-weight:600}
+.talk h3{font-size:clamp(20px,2vw,24px);font-weight:800;letter-spacing:-.015em}
+.talk p{font-size:15px;line-height:1.5}
+.talk .st{font-variant-numeric:tabular-nums}
+.talk .st b{font-size:24px;letter-spacing:-.02em}
+.tab{letter-spacing:-.02em}
+.tab .x{font-weight:700}
+.disc{font-size:13px;line-height:1.5}
+</style>
+<style>
+/* glass: only on static layers that float over moving content (header, carousel arrows, slide label).
+   Blurred elements never animate their own opacity/transform, which keeps phones smooth. */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ header{background:rgba(0,0,0,.48);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid rgba(218,255,255,.07);transition:box-shadow .4s var(--eio)}
+ body.intro-on header{opacity:1;transform:none}
+ .arw{background:rgba(22,22,29,.34);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);border:1px solid rgba(218,255,255,.16);opacity:.85}
+ .arw:hover,.arw:focus-visible{background:rgba(22,22,29,.58);border-color:rgba(20,242,189,.45)}
+ .arw:hover,.arw:active{transform:translateY(-50%)}
+ .art .w{padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);-webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 20px -10px rgba(0,0,0,.5);text-shadow:none}
+}
+</style>
+<style>
+/* gradients: only between neighbouring hues of the palette (teal, mint, cyan, ice, deep green, eigengrau, black) */
+:root{--grad:linear-gradient(120deg,#14f2bd 0%,#18f6c1 45%,#58fffd 100%);--grad-v:linear-gradient(180deg,#58fffd,#14f2bd)}
+body{background:radial-gradient(1100px 520px at 50% -8%,#0a1915 0%,transparent 62%) fixed,radial-gradient(900px 600px at 105% 110%,rgba(12,79,62,.45) 0%,transparent 60%) fixed,#000}
+/* slide panels: two- or three-stop gradients that keep each slide's own colour */
+#s-0 .art{background:linear-gradient(145deg,#58fffd 0%,#18f6c1 42%,#14f2bd 100%)!important}
+#s-1 .art{background:radial-gradient(120% 90% at 20% 15%,#127a5e 0%,#0c4f3e 45%,#06261e 100%)!important}
+#s-2 .art{background:radial-gradient(110% 90% at 80% 90%,#0c4f3e 0%,#16161d 55%,#0d0d12 100%)!important}
+#s-3 .art{background:linear-gradient(160deg,#daffff 0%,#58fffd 38%,#14f2bd 100%)!important}
+#s-4 .art{background:linear-gradient(150deg,#ffffff 0%,#daffff 45%,#a6f5ec 100%)!important}
+#s-5 .art{background:radial-gradient(90% 80% at 85% 20%,#0c4f3e 0%,#06261e 35%,#000 75%)!important}
+/* accents */
+.tab[aria-selected=true]{background:var(--grad);color:#000}
+.btn.solid{background:var(--grad);border-color:transparent;color:#000}
+.links a:hover{background:var(--grad);border-color:transparent;color:#000}
+.copy li::before{background:var(--grad-v)}
+.chips span:hover{background:var(--grad);color:#000}
+.talk{border:1px solid transparent;background:linear-gradient(180deg,#0f5c48,#0c4f3e) padding-box,linear-gradient(120deg,rgba(20,242,189,.7),rgba(88,255,253,.15) 50%,rgba(20,242,189,.5)) border-box}
+.talk:hover{background:linear-gradient(180deg,#127259,#0e5a46) padding-box,var(--grad) border-box}
+.talk .st b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(20,242,189,.6),rgba(88,255,253,.6),transparent);opacity:.55;pointer-events:none}
+.wrap::before{content:"";position:absolute;left:8%;right:8%;top:-1px;height:1px;z-index:3;background:linear-gradient(90deg,transparent,rgba(88,255,253,.7),transparent);pointer-events:none}
+.coffee b{background:var(--grad-v);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.coffee b:last-child{background:linear-gradient(180deg,#daffff,#58fffd);-webkit-background-clip:text;background-clip:text}
+footer{background:linear-gradient(180deg,#1a1a22 0%,#16161d 40%,#0c1a17 100%)}
+</style>
+<style>
+/* responsive animated navigation */
+/* header glass moves to a pseudo-layer so the mobile dock (position:fixed) isn't trapped by backdrop-filter */
+header{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.82);pointer-events:none}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header::before{background:rgba(0,0,0,.48);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%)}}
+.tabs{position:relative}
+.tab{z-index:1}
+.tab[aria-selected=true]{background:transparent;box-shadow:none;color:#000}
+.ind{position:absolute;left:0;top:0;border-radius:12px;background:var(--grad);box-shadow:0 6px 18px -6px rgba(20,242,189,.6),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .45s var(--eio),width .45s var(--eio),height .45s var(--eio);pointer-events:none;z-index:0}
+.menu{display:none;position:relative;width:44px;height:44px;flex:none;border-radius:12px;border:1px solid rgba(218,255,255,.16);background:rgba(22,22,29,.6);box-shadow:var(--e1)}
+.menu i{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:var(--milk);transition:transform .35s var(--eio),opacity .2s var(--eo)}
+.menu i:nth-child(1){top:14px}.menu i:nth-child(2){top:20px}.menu i:nth-child(3){top:26px}
+.menu[aria-expanded=true] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu[aria-expanded=true] i:nth-child(2){opacity:0;transform:scaleX(.2)}
+.menu[aria-expanded=true] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.menu-p{position:absolute;right:max(5vw,16px);top:calc(100% + 8px);min-width:220px;display:grid;gap:2px;padding:8px;border-radius:16px;background:rgba(22,22,29,.97);border:1px solid rgba(218,255,255,.1);box-shadow:var(--e3);transform-origin:top right;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.96);transition:opacity .25s var(--eo),transform .35s var(--eo),visibility .35s}
+.menu-p.open{opacity:1;visibility:visible;transform:none}
+.menu-p>*{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;color:var(--milk);text-decoration:none;background:transparent;border:0;font:600 16px Inter,sans-serif;text-align:left;opacity:0;transform:translateX(10px);transition:opacity .3s var(--eo),transform .3s var(--eo),background .2s}
+.menu-p.open>*{opacity:1;transform:none}
+.menu-p.open>:nth-child(2){transition-delay:.04s}.menu-p.open>:nth-child(3){transition-delay:.08s}.menu-p.open>:nth-child(4){transition-delay:.12s}
+.menu-p>*:hover,.menu-p>*:focus-visible{background:rgba(20,242,189,.12)}
+@media(min-width:641px){.menu-p{display:none}}
+/* phones: COFFEE becomes a thumb-reach dock at the bottom; replay and links move into the menu */
+@media(max-width:640px){
+ .menu{display:block}#replay{display:none}
+ header{flex-wrap:nowrap}
+ .tabs{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:auto;max-width:calc(100vw - 16px);order:0;z-index:20;padding:5px;gap:2px;border-radius:18px;background:rgba(22,22,29,.95);border:1px solid rgba(218,255,255,.1);box-shadow:var(--e3);transition:transform .6s var(--eo),opacity .6s var(--eo)}
+ body.intro-on .tabs{transform:translate(-50%,160%);opacity:0}
+ footer{padding-bottom:110px}
+}
+</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
@@ -205,23 +405,43 @@ const S=[
   c:['Security','Evaluation','MLOps','Community']}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// multi-sentence points get a bold lead sentence for scannability
+const fmt=x=>{const m=x.match(/^(.+?\.)\s+(.+)$/);return m?`<li><strong>${esc(m[1])}</strong> ${esc(m[2])}</li>`:`<li>${esc(x)}</li>`};
 const car=document.getElementById('car'),tabs=document.getElementById('tabs');
 car.innerHTML=S.map((s,i)=>`<article class="slide" id="s-${i}" role="group" aria-label="${i+1} of ${S.length}: ${esc(s.w)}">
  <div class="art" style="background:${s.bg};color:${s.fg}"><div class="L">${esc(s.L)}</div><div class="w">${esc(s.w)}</div></div>
- <div class="copy"><h2>${esc(s.t)}</h2><p>${esc(s.d)}</p><ul>${s.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ <div class="copy"><h2>${esc(s.t)}</h2><p>${esc(s.d)}</p><ul>${s.b.map(fmt).join('')}</ul>
  <div class="chips">${s.c.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
  ${s.talk?`<a class="talk" href="${esc(s.talk.u)}" target="_blank" rel="noopener"><span class="k">${esc(s.talk.k)}</span><h3>${esc(s.talk.h)}</h3><p>${esc(s.talk.p)}</p><span class="st">${s.talk.st.map(([n,l])=>`<span><b>${esc(n)}</b>${esc(l)}</span>`).join('')}</span><span class="go">Read the talk recap →</span></a>`:''}</div></article>`).join('');
 const T=[[0,'','C','larity'],[1,'','O','ntology'],[2,'','F','undamentals'],[3,'','F','luency'],[4,'','E','xpertise'],[5,'governanc','E','']];
 tabs.innerHTML=T.map(([i,pre,L,suf,dup])=>`<button class="tab${dup?' dup':''}" role="tab" data-i="${i}" aria-controls="s-${i}" aria-label="${esc(S[i].w)}" aria-selected="${i===0}"${dup?' tabindex="-1"':''}>${pre?`<span class="x">${esc(pre)}</span>`:''}${esc(L)}${suf?`<span class="x">${esc(suf)}</span>`:''}</button>`).join('');
+// sliding indicator that follows the active letter while it expands
+const ind=document.createElement('span');ind.className='ind';ind.setAttribute('aria-hidden','true');tabs.prepend(ind);
+const place=()=>{const t=tabs.querySelector('.tab[aria-selected=true]');if(!t)return;ind.style.width=t.offsetWidth+'px';ind.style.height=t.offsetHeight+'px';ind.style.transform=`translate(${t.offsetLeft}px,${t.offsetTop}px)`};
+let fr=0;const follow=()=>{const end=performance.now()+750;cancelAnimationFrame(fr);const f=()=>{place();if(performance.now()<end)fr=requestAnimationFrame(f)};f()};
+addEventListener('resize',place);document.fonts&&document.fonts.ready.then(place);
 let cur=0;
-const go=i=>{i=(i+S.length)%S.length;car.scrollTo({left:car.clientWidth*i,behavior:'smooth'})};
-const mark=i=>{cur=i;tabs.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',+t.dataset.i===i))};
+// eased carousel scroll (cubic in-out); snap is paused while it runs so the two don't fight
+let anim=0,animating=false;
+const go=i=>{
+  i=(i+S.length)%S.length;const from=car.scrollLeft,to=car.clientWidth*i,dist=to-from;
+  cancelAnimationFrame(anim);mark(i);if(!dist)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){car.scrollLeft=to;return}
+  const dur=Math.min(950,450+Math.abs(dist)*.2),t0=performance.now();
+  animating=true;car.style.scrollSnapType='none';
+  const step=t=>{const p=Math.min(1,(t-t0)/dur),e=p<.5?4*p*p*p:1-((2-2*p)**3)/2;car.scrollLeft=from+dist*e;
+    if(p<1)anim=requestAnimationFrame(step);else{car.style.scrollSnapType='';animating=false}};
+  anim=requestAnimationFrame(step);
+};
+const mark=i=>{cur=i;tabs.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',+t.dataset.i===i));[...car.children].forEach((s,j)=>s.classList.toggle('cur',j===i));follow()};
+const prevB=document.getElementById('prev'),nextB=document.getElementById('next');
+const hit=el=>{el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit');clearTimeout(el._h);el._h=setTimeout(()=>el.classList.remove('hit'),400)};
 mark(0);
 tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)go(+b.dataset.i)});
-document.getElementById('prev').onclick=()=>go(cur-1);
-document.getElementById('next').onclick=()=>go(cur+1);
-let raf;car.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const i=Math.round(car.scrollLeft/car.clientWidth);if(i!==cur)mark(i)})});
-addEventListener('keydown',e=>{if(!intro.classList.contains('gone'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+prevB.onclick=()=>{hit(prevB);go(cur-1)};
+nextB.onclick=()=>{hit(nextB);go(cur+1)};
+let raf;car.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(animating)return;const i=Math.round(car.scrollLeft/car.clientWidth);if(i!==cur)mark(i)})});
+addEventListener('keydown',e=>{if(!intro.classList.contains('gone'))return;if(e.key==='ArrowRight'){hit(nextB);go(cur+1)}if(e.key==='ArrowLeft'){hit(prevB);go(cur-1)}});
 
 // intro sequence
 const intro=document.getElementById('intro'),stage=intro.querySelector('.stage');
@@ -262,10 +482,10 @@ const mug=(()=>{
 })();
 let timers=[];
 const at=(ms,f)=>timers.push(setTimeout(f,ms));
-const close=()=>{timers.forEach(clearTimeout);mug.stop();intro.classList.add('gone');document.getElementById('replay').focus({preventScroll:true})};
+const close=()=>{timers.forEach(clearTimeout);mug.stop();intro.classList.add('gone');document.body.classList.remove('intro-on');document.getElementById('replay').focus({preventScroll:true})};
 const play=()=>{
   timers.forEach(clearTimeout);timers=[];mug.start();
-  intro.classList.remove('gone');stage.classList.remove('dim','show');
+  document.body.classList.add('intro-on');intro.classList.remove('gone');stage.classList.remove('dim','show');
   lis.forEach(l=>l.classList.remove('in'));bs.forEach(b=>b.classList.remove('in'));
   if(reduce){lis.forEach(l=>l.classList.add('in'));stage.classList.add('dim','show');bs.forEach(b=>b.classList.add('in'));return}
   lis.forEach((l,i)=>at(200+i*260,()=>l.classList.add('in')));
@@ -277,6 +497,44 @@ const play=()=>{
 document.getElementById('enter').onclick=close;
 document.getElementById('replay').onclick=play;
 intro.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+// mobile menu
+const mb=document.getElementById('menuBtn'),mp=document.getElementById('menu');
+const setMenu=o=>{mb.setAttribute('aria-expanded',o);mp.classList.toggle('open',o);if(o)mp.firstElementChild.focus({preventScroll:true})};
+mb.onclick=e=>{e.stopPropagation();setMenu(mb.getAttribute('aria-expanded')!=='true')};
+mp.addEventListener('click',e=>{if(e.target.closest('a,button'))setMenu(false)});
+document.getElementById('replay2').onclick=()=>{setMenu(false);play()};
+addEventListener('click',e=>{if(mp.classList.contains('open')&&!mp.contains(e.target))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&mp.classList.contains('open')){setMenu(false);mb.focus()}});
+// click ripple feedback
+addEventListener('pointerdown',e=>{
+  const b=e.target.closest('.btn,.tab,.arw,.links a');if(!b||reduce)return;
+  const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('i');
+  s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+  b.appendChild(s);s.addEventListener('animationend',()=>s.remove());
+});
+// letter parallax on hover
+if(!reduce&&matchMedia('(hover:hover)').matches){
+  car.addEventListener('pointermove',e=>{const a=e.target.closest('.art');if(!a)return;const r=a.getBoundingClientRect();a.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));a.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))});
+  car.addEventListener('pointerout',e=>{const a=e.target.closest('.art');if(a&&!a.contains(e.relatedTarget)){a.style.setProperty('--mx',0);a.style.setProperty('--my',0)}});
+}
+// scroll-triggered reveals
+if(!reduce&&'IntersectionObserver' in window){
+  document.documentElement.classList.add('rv-on');
+  const tag=(sel)=>document.querySelectorAll(sel).forEach((el,n,all)=>{el.classList.add('rv');el.style.setProperty('--d',[...el.parentNode.children].indexOf(el))});
+  tag('.copy li');tag('.chips span');tag('.talk');tag('.links a');tag('.disc');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('seen');io.unobserve(t);
+    setTimeout(()=>t.classList.remove('rv','seen'),900+(+t.style.getPropertyValue('--d')||0)*70)}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+// header shadow + gentle vertical parallax on the active slide's letter
+const hdr=document.querySelector('header');let sraf=0;
+const onScroll=()=>{cancelAnimationFrame(sraf);sraf=requestAnimationFrame(()=>{
+  hdr.classList.toggle('scrolled',scrollY>4);
+  if(reduce)return;const a=car.children[cur]?.querySelector('.art');if(!a)return;
+  const r=a.getBoundingClientRect(),off=(r.top+r.height/2-innerHeight/2)*-.08;
+  a.style.setProperty('--sy',Math.max(-28,Math.min(28,off)).toFixed(1));
+})};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
 play();
 }
 </script>
