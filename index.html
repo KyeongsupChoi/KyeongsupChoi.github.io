@@ -1,683 +1,284 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kyeongsup Choi | AI Engineer, Speaker, Community Leader, Hip Hop Artist</title>
-  <meta name="description" content="AI/ML Engineer specializing in LLM governance, ontology-grounded AI for manufacturing, and community leadership. freeCodeCamp Korea organizer since 2018.">
-  <link rel="stylesheet" href="src/css/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COFFEE AI portfolio</title>
+<meta name="claude:search" content="A portfolio site for an AI engineer built around the acronym COFFEE: Clarity, Ontology, Fundamentals, Fluency, Expertise, Governance. It opens with an animation that highlights letters from each word to spell COFFEE, then shows a swipeable carousel with one slide per principle and footer links to LinkedIn, GitHub and music. The intro features a rotating 3D white coffee mug. Black and eigengrau palette with bright teal, mint and cyan accents, like a glowing terminal screen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#000;--bean:#16161d;--mocha:#0c4f3e;--crema:#14f2bd;--milk:#daffff;--cherry:#58fffd;--mint:#18f6c1;--ink:#daffff;--dim:#8fb3b1}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Archivo,Inter,system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:var(--crema)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--crema);outline-offset:3px}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
-  <!-- Sidebar Toggle Button -->
-  <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle navigation">
-    <span class="hamburger-line"></span>
-    <span class="hamburger-line"></span>
-    <span class="hamburger-line"></span>
-  </button>
-
-  <!-- Sidebar -->
-  <nav class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-      <h2 class="sidebar-name">KYEONGSUP CHOI</h2>
-      <p class="sidebar-tagline">AI Engineer / Speaker / Community Leader / Hip Hop Artist</p>
+<style>
+#intro{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:24px max(5vw,16px);transition:opacity .7s ease,visibility .7s}
+#intro.gone{opacity:0;visibility:hidden}
+.stage{width:min(1000px,100%);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,5vw,64px);align-items:center}
+.words{list-style:none;margin:0;padding:0;font:900 clamp(28px,6vw,64px)/1.02 Archivo,sans-serif;letter-spacing:-.02em}
+.words li{opacity:0;transform:translateX(-24px);transition:opacity .5s,transform .5s}
+.words li.in{opacity:1;transform:none}
+.words span{transition:color .5s,opacity .5s}
+.dim .words span:not(.h){opacity:.18}
+.dim .words .h{color:var(--crema)}
+.dim .words .h.last{color:var(--cherry)}
+.brew{display:grid;gap:18px;justify-items:center}
+.cup{position:relative;width:min(320px,62vw);aspect-ratio:1;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.cup canvas,.cup .flat{position:absolute;inset:0;width:100%;height:100%}
+.cup .steamsvg{display:none;position:absolute;left:20%;right:20%;top:-6%;height:34%;width:60%}
+.cup.on .steamsvg{display:block}.cup.on .flat{display:none}
+.show .cup{opacity:1;transform:none}
+.steam path{stroke-dasharray:60;stroke-dashoffset:60;animation:steam 2.4s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:.4s}.steam path:nth-child(3){animation-delay:.8s}
+@keyframes steam{0%{stroke-dashoffset:60;opacity:0}40%{opacity:.9}100%{stroke-dashoffset:-60;opacity:0}}
+.coffee{display:flex;gap:.04em;font:900 clamp(40px,9vw,96px)/1 Archivo,sans-serif;letter-spacing:-.02em}
+.coffee b{opacity:0;transform:translateY(-40px);transition:opacity .35s,transform .45s cubic-bezier(.2,1.6,.4,1);color:var(--crema)}
+.coffee b:last-child{color:var(--cherry)}
+.coffee b.in{opacity:1;transform:none}
+.coffee b.dup{transform:translateX(-100%) scale(.6)}
+.coffee b.dup.in{transform:none}
+.ctl{position:absolute;bottom:20px;right:max(5vw,16px);display:flex;gap:10px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--crema);background:transparent;color:var(--crema);font-weight:600}
+.btn.solid{background:var(--crema);color:var(--bean);border-color:var(--crema)}
+@media(max-width:700px){.stage{grid-template-columns:1fr;justify-items:start}.brew{justify-items:start}.cup{width:190px}}
+</style>
+<div id="intro" role="dialog" aria-label="Intro animation">
+  <div class="stage">
+    <ol class="words" id="words">
+      <li><span class="h">C</span><span>larity</span></li>
+      <li><span class="h">O</span><span>ntology</span></li>
+      <li><span class="h">F</span><span>undamentals</span></li>
+      <li><span class="h">F</span><span>luency</span></li>
+      <li><span class="h">E</span><span>xpertise</span></li>
+      <li><span>Governanc</span><span class="h last">E</span></li>
+    </ol>
+    <div class="brew">
+      <div class="cup" id="cup" aria-hidden="true"><canvas id="mug"></canvas>
+      <svg class="steamsvg" viewBox="0 0 120 70"><g class="steam" fill="none" stroke="#daffff" stroke-width="4" stroke-linecap="round" opacity=".75"><path d="M30 66c-14-14 14-22 0-40"/><path d="M60 66c-14-14 14-22 0-40"/><path d="M90 66c-14-14 14-22 0-40"/></g></svg>
+      <svg class="flat" viewBox="0 0 220 200">
+        <g class="steam" fill="none" stroke="#58fffd" stroke-width="5" stroke-linecap="round">
+          <path d="M70 60c-14-14 14-22 0-40"/><path d="M105 60c-14-14 14-22 0-40"/><path d="M140 60c-14-14 14-22 0-40"/>
+        </g>
+        <ellipse cx="105" cy="188" rx="92" ry="9" fill="#16161d"/>
+        <path d="M30 78h150l-14 86a22 22 0 0 1-22 18H66a22 22 0 0 1-22-18z" fill="#daffff"/>
+        <path d="M120 78h60l-14 86a22 22 0 0 1-22 18h-24z" fill="#a3d9d8"/>
+        <path d="M178 96h10a22 22 0 0 1 0 44h-16l3-14h13a8 8 0 0 0 0-16h-12z" fill="#a3d9d8"/>
+        <ellipse cx="105" cy="80" rx="75" ry="11" fill="#0c4f3e"/>
+        <ellipse cx="100" cy="79" rx="52" ry="6" fill="#14f2bd" opacity=".7"/>
+      </svg></div>
+      <div class="coffee disp" id="coffee" aria-label="COFFEE">
+        <b>C</b><b>O</b><b>F</b><b>F</b><b>E</b><b>E</b>
+      </div>
     </div>
-    <ul class="sidebar-nav">
-      <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
-      <li><a href="#" class="nav-link" data-page="about">About</a></li>
-      <li><a href="#" class="nav-link" data-page="ai">AI / ML Engineering</a></li>
-      <li><a href="#" class="nav-link" data-page="projects">Projects</a></li>
-      <li><a href="#" class="nav-link" data-page="speaking">Speaking</a></li>
-      <li><a href="#" class="nav-link" data-page="music">Music</a></li>
-      <li><a href="#" class="nav-link" data-page="community">Community</a></li>
-      <li><a href="#" class="nav-link" data-page="experience">Experience</a></li>
-      <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
-    </ul>
-    <div class="sidebar-socials">
-      <a href="https://linkedin.com/in/kyeongsup-choi" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-link">LI</a>
-      <a href="#" aria-label="GitHub" class="social-link">GH</a>
-      <a href="#" aria-label="Meetup" class="social-link">MU</a>
-      <a href="#" aria-label="Discord" class="social-link">DC</a>
-    </div>
-  </nav>
+  </div>
+  <div class="ctl"><button class="btn solid" id="enter">Enter</button></div>
+</div>
 
-  <!-- Overlay for mobile sidebar -->
-  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+<style>
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px;flex-wrap:wrap;position:sticky;top:0;z-index:10;background:var(--bg)}
+.tabs{display:flex;gap:4px;align-items:center}
+.tab{min-width:44px;min-height:48px;border-radius:12px;border:1.5px solid transparent;background:transparent;color:var(--dim);font:900 clamp(22px,3vw,30px)/1 Archivo,sans-serif;padding:0 10px;display:flex;align-items:center;white-space:nowrap;transition:background .3s,color .3s}
+.tab:hover{color:var(--milk);border-color:var(--mocha)}
+.tab .x{display:inline-block;max-width:0;overflow:hidden;font-weight:800;transition:max-width .45s ease}
+.tab[aria-selected=true]{background:var(--crema);color:#000}
+.tab[aria-selected=true] .x{max-width:13ch}
+@media(max-width:900px){.tabs{order:3;width:100%;justify-content:center}}
+@media(max-width:420px){.tab{padding:0 7px;font-size:20px}}
+header .disp{font-size:20px;font-weight:800}
+header .disp em{font-style:normal;color:var(--crema)}
+</style>
+<header class="band">
+  <div class="disp">Kyeongsup Choi <em>· AI/ML Engineer</em></div>
+  <div class="tabs" role="tablist" id="tabs" aria-label="COFFEE"></div>
+  <button class="btn" id="replay">Replay intro</button>
+</header>
 
-  <!-- Main Content -->
-  <main class="main-content" id="mainContent">
+<style>
 
-    <!-- HOME: Carousel -->
-    <section class="page page-home active" id="page-home">
-      <div class="carousel" id="carousel">
-        <div class="carousel-track" id="carouselTrack">
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0}
+.car::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:min(560px,78vh)}
+.art{display:grid;place-items:center;position:relative;overflow:hidden;padding:24px}
+.art .L{font:900 clamp(160px,30vw,380px)/.8 Archivo,sans-serif;letter-spacing:-.05em;position:relative}
+.art .w{position:absolute;left:24px;bottom:20px;font:800 clamp(18px,2.4vw,26px) Archivo,sans-serif}
+.art::after{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;right:-20%;top:-20%;background:currentColor;opacity:.08}
+.copy{background:var(--bean);padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;gap:16px;justify-content:center}
+.copy h2{font-size:clamp(28px,3.6vw,44px);font-weight:900}
+.copy p{margin:0;color:var(--dim);font-size:17px;max-width:60ch}
+.copy ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.copy li{padding-left:22px;position:relative}
+.copy li::before{content:"";position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--crema)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--mocha);color:var(--crema)}
+.talk{display:block;text-decoration:none;color:var(--ink);background:var(--mocha);border-radius:16px;padding:18px 20px;display:grid;gap:8px;transition:background .2s}
+.talk:hover{background:#106b54}
+.talk .k{font-size:13px;font-weight:600;color:var(--crema)}
+.talk h3{font-size:clamp(20px,2.2vw,24px);font-weight:800}
+.talk p{color:var(--milk);opacity:.85;font-size:15px}
+.talk .st{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--crema)}
+.talk .st b{font:900 22px Archivo,sans-serif;margin-right:4px}
+.talk .go{font-weight:600;color:var(--crema)}
+.wrap{position:relative;margin-bottom:40px}
+.arw{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:var(--milk);display:grid;place-items:center;opacity:.6;transition:opacity .2s,background .2s}
+.arw:hover,.arw:focus-visible{opacity:1;background:rgba(0,0,0,.85)}
+.arw svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#prev{left:10px}#next{right:10px}
+@media(max-width:760px){.arw{top:120px}}
+@media(max-width:760px){.slide{grid-template-columns:1fr;min-height:0}.art{min-height:240px}}
+</style>
+<section aria-label="COFFEE principles">
+  <div class="wrap">
+    <button class="arw" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="car" id="car" tabindex="0" aria-roledescription="carousel"></div>
+    <button class="arw" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</section>
 
-          <div class="carousel-slide">
-            <div class="slide-image" style="background-image: url('src/images/slide1.jpg');">
-              <div class="slide-placeholder">AI</div>
-            </div>
-            <div class="slide-caption">
-              <span class="caption-label">LLM Governance &amp; Ontology</span>
-              <span class="caption-sub">Owning AI security and data grounding for 40-person manufacturing AI company</span>
-            </div>
-          </div>
+<style>
+footer{background:var(--bean);color:var(--ink);border-top:1px solid var(--mocha);padding-block:clamp(32px,5vw,56px)}
+footer .in{display:flex;justify-content:center;margin-inline:auto;align-items:flex-end;gap:24px;flex-wrap:wrap;max-width:1240px}
+.links{display:flex;gap:12px;flex-wrap:wrap}
+.links a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;background:#000;color:var(--milk);border:1.5px solid var(--crema);text-decoration:none;font-weight:600}
+.links a:hover{background:var(--crema);color:#000}
+.links svg{width:20px;height:20px;fill:currentColor}
+.disc{margin:24px auto 0;max-width:60ch;text-align:center;font-size:13px;color:var(--dim)}
+</style>
+<footer class="band">
+  <div class="in">
+    <nav class="links" aria-label="Profiles">
+      <a href="https://www.linkedin.com/in/kyeongsup-choi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a>
+      <a href="https://github.com/kyeongsupchoi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+      <a href="https://www.rapperhelix.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3v12.5a3.5 3.5 0 1 1-2-3.16V7.3l-9 1.8v8.4A3.5 3.5 0 1 1 7 14.34V5.5z"/></svg>Music</a>
+    </nav>
+  </div>
+  <p class="disc">I use minimal or no AI in my music and art but this site is entirely vibe-coded with AI because manually coding in Javascript is for masochists</p>
+</footer>
 
-          <div class="carousel-slide">
-            <div class="slide-image" style="background-image: url('src/images/slide2.jpg');">
-              <div class="slide-placeholder">DEV</div>
-            </div>
-            <div class="slide-caption">
-              <span class="caption-label">Dev Korea Speaker</span>
-              <span class="caption-sub">3 AI talks in 2026, 100+ developers each</span>
-            </div>
-          </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const S=[
+ {L:'C',w:'Clarity',bg:'#14f2bd',fg:'#000',
+  t:'Rational and critical thinking over hype and non-deterministic results',
+  d:'The AI frontier moves rapidly and LLMs output non-deterministic results always with some risk of hallucination. In response to this, I focus on validating the results of AI with my own judgment and critical thinking, and clear answers that provides value to the org or users.',
+  b:['Clear communication tailored towards my audience. Everyday language for non-technical decision makers so they can make judgment calls, technical terms and patterns for fellow engineers for maximum alignment.','Questioning assumptions and being comfortable with uncertainty. Missing information is inevitable and people can get things wrong. A diplomatic approach that does not cause conflict and trusting my research capabilities to gather insight whenever I can.','The best sign of mastery is taking a complicated topic and distilling it into a simple to understand concept and I have practiced this over years.'],
+  c:['Snowflake','SQL','pandas','Problem framing'],
+  talk:{k:'Featured talk · Dev Korea · dcamp Seolleung, Oct 29',h:'AI: Clarity amongst hype, uncertainty, and instability',
+   p:'Why hallucination is built into next-token prediction, why vendor benchmarks deserve scrutiny, and why coding agents amplify seniority rather than replace it. Also covered: the economics behind the hype, the real-world cost of over-trusting AI, and where it should be pointed instead.',
+   st:[['100+','attendees'],['90+','minutes']],u:'https://dev-korea.com/talks/ai-clarity-amongst-hype-uncertainty-and-instability'}},
+ {L:'O',w:'Ontology',bg:'#0c4f3e',fg:'#daffff',
+  t:'Model the domain before you model the data.',
+  d:'Good AI systems know what the entities are: molds, machines, lots, suppliers, listings, and how they relate.',
+  b:['Manufacturing and tooling supply-chain data models at eMoldino','MES domain modeling for machine-vision lines at EZGEO','Korean real-estate LLM agent: structured retrieval with LangChain and RAG'],
+  c:['Knowledge modeling','RAG','LangChain','MES']},
+ {L:'F',w:'Fundamentals',bg:'#16161d',fg:'#58fffd',
+  t:'Classical ML, deep learning and clean backends.',
+  d:'Strong basics make the fancy parts reliable: features, baselines, error analysis and well-built services.',
+  b:['CNC anomaly detection with model serving in Flask at Citek System','Computer vision with OpenCV and CNNs; sequence models with LSTM','Python, Django, Flask and FastAPI services; Java/Spring background'],
+  c:['PyTorch','TensorFlow','scikit-learn','XGBoost','FastAPI']},
+ {L:'F',w:'Fluency',bg:'#58fffd',fg:'#000',
+  t:'Fluent across languages, cultures and stacks.',
+  d:'Raised across Texas, Singapore and Dubai and now working in Korea, I move between people, codebases and tools without losing meaning in translation.',
+  b:['Bilingual in Korean and English (TOEIC 990/990)','Python, SQL and Java/Spring, from data pipelines to web backends','Daily coding-agent workflow with Claude Code, balanced with an hour a day of hands-on review and debugging'],
+  c:['Korean','English','Python','Java','Claude Code']},
+ {L:'E',w:'Expertise',bg:'#daffff',fg:'#000',
+  t:'Deep context in factories, farms and supply chains.',
+  d:'Domain knowledge is the moat: I have shipped software where the physical world pushes back.',
+  b:['Transformer NLP and ML pipelines for manufacturing SaaS at eMoldino','Smart-farm dashboards at GSF System on a CES Innovation Award product','Smart factory and MES systems across three manufacturing companies'],
+  c:['Transformers','Smart factory','AgTech','Supply chain']},
+ {L:'E',w:'governancE',bg:'#000',fg:'#18f6c1',
+  t:'Ship AI that is secure, observable and accountable.',
+  d:'Production means error handling, evaluation, access control and a clear owner for every failure mode.',
+  b:['Security pen-test prep and hardening of an internal data staging tool','Reliable agentic workflows: guardrails, retries and context-window budgets','Run the freeCodeCamp Korea community and its weekly in-person meetups'],
+  c:['Security','Evaluation','MLOps','Community']}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const car=document.getElementById('car'),tabs=document.getElementById('tabs');
+car.innerHTML=S.map((s,i)=>`<article class="slide" id="s-${i}" role="group" aria-label="${i+1} of ${S.length}: ${esc(s.w)}">
+ <div class="art" style="background:${s.bg};color:${s.fg}"><div class="L">${esc(s.L)}</div><div class="w">${esc(s.w)}</div></div>
+ <div class="copy"><h2>${esc(s.t)}</h2><p>${esc(s.d)}</p><ul>${s.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ <div class="chips">${s.c.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+ ${s.talk?`<a class="talk" href="${esc(s.talk.u)}" target="_blank" rel="noopener"><span class="k">${esc(s.talk.k)}</span><h3>${esc(s.talk.h)}</h3><p>${esc(s.talk.p)}</p><span class="st">${s.talk.st.map(([n,l])=>`<span><b>${esc(n)}</b>${esc(l)}</span>`).join('')}</span><span class="go">Read the talk recap →</span></a>`:''}</div></article>`).join('');
+const T=[[0,'','C','larity'],[1,'','O','ntology'],[2,'','F','undamentals'],[3,'','F','luency'],[4,'','E','xpertise'],[5,'governanc','E','']];
+tabs.innerHTML=T.map(([i,pre,L,suf,dup])=>`<button class="tab${dup?' dup':''}" role="tab" data-i="${i}" aria-controls="s-${i}" aria-label="${esc(S[i].w)}" aria-selected="${i===0}"${dup?' tabindex="-1"':''}>${pre?`<span class="x">${esc(pre)}</span>`:''}${esc(L)}${suf?`<span class="x">${esc(suf)}</span>`:''}</button>`).join('');
+let cur=0;
+const go=i=>{i=(i+S.length)%S.length;car.scrollTo({left:car.clientWidth*i,behavior:'smooth'})};
+const mark=i=>{cur=i;tabs.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',+t.dataset.i===i))};
+mark(0);
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)go(+b.dataset.i)});
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+let raf;car.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const i=Math.round(car.scrollLeft/car.clientWidth);if(i!==cur)mark(i)})});
+addEventListener('keydown',e=>{if(!intro.classList.contains('gone'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 
-          <div class="carousel-slide">
-            <div class="slide-image" style="background-image: url('src/images/slide3.jpg');">
-              <div class="slide-placeholder">FCC</div>
-            </div>
-            <div class="slide-caption">
-              <span class="caption-label">freeCodeCamp Korea</span>
-              <span class="caption-sub">Organizer since 2018 -- 1,100 Meetup members, 850 on Discord</span>
-            </div>
-          </div>
-
-          <div class="carousel-slide">
-            <div class="slide-image" style="background-image: url('src/images/slide4.jpg');">
-              <div class="slide-placeholder">ML</div>
-            </div>
-            <div class="slide-caption">
-              <span class="caption-label">Smart Factory AI</span>
-              <span class="caption-sub">CNN chatter detection + XGBoost/LSTM ensemble on live sensor data</span>
-            </div>
-          </div>
-
-          <div class="carousel-slide">
-            <div class="slide-image" style="background-image: url('src/images/slide5.jpg');">
-              <div class="slide-placeholder">MFG</div>
-            </div>
-            <div class="slide-caption">
-              <span class="caption-label">Factory Floor to Production API</span>
-              <span class="caption-sub">Hardware to MySQL to Snowflake to Python -- 50M+ row pipelines</span>
-            </div>
-          </div>
-
-        </div>
-
-        <button class="carousel-btn carousel-btn-prev" id="prevBtn" aria-label="Previous slide">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
-        </button>
-        <button class="carousel-btn carousel-btn-next" id="nextBtn" aria-label="Next slide">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
-        </button>
-
-        <div class="carousel-indicators" id="carouselIndicators"></div>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="page page-content" id="page-about">
-      <div class="page-inner">
-        <h1 class="page-title">About</h1>
-        <div class="page-body">
-          <p class="lead">AI Engineer bridging factory data and LLMs. Data integrity, security, production microservices. Community leader and speaker.</p>
-
-          <p>AI Engineer with 4+ years building software for Korean manufacturing and smart-factory programs, including 2.5+ years in dedicated AI/ML roles. At eMoldino, I own LLM security, usage policy, and governance for the entire organization, and I design the ontology and data-integrity layer that grounds LLMs on user-entered and live manufacturing data, flowing from factory hardware through MySQL and Snowflake into Python.</p>
-
-          <p>I build and run 5 microservices and internal tools, drive POC-to-MVP iterations, contribute to a government research project with German PhD partners, and am on call for critical incidents. Before that, I delivered the anomaly-detection engine for a 500M KRW government smart-factory R&D contract.</p>
-
-          <p>Outside work, I have run freeCodeCamp Korea since 2018 and gave three talks on AI at Dev Korea in 2026, each to 100+ developers. A stint in overseas manufacturing sales gave me direct knowledge of how factories actually run. Fully bilingual in Korean and English (TOEIC 990).</p>
-
-          <div class="stats-row">
-            <div class="stat">
-              <span class="stat-number">4+</span>
-              <span class="stat-label">Years in Manufacturing Tech</span>
-            </div>
-            <div class="stat">
-              <span class="stat-number">8</span>
-              <span class="stat-label">Years Leading freeCodeCamp KR</span>
-            </div>
-            <div class="stat">
-              <span class="stat-number">3</span>
-              <span class="stat-label">AI Talks in 2026</span>
-            </div>
-            <div class="stat">
-              <span class="stat-number">5</span>
-              <span class="stat-label">Production Microservices</span>
-            </div>
-          </div>
-
-          <h2 class="section-heading">Languages</h2>
-          <div class="tag-cloud">
-            <span class="tag tag-accent">Korean (Native)</span>
-            <span class="tag tag-accent">English (TOEIC 990)</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- AI / ML ENGINEERING -->
-    <section class="page page-content" id="page-ai">
-      <div class="page-inner">
-        <h1 class="page-title">AI / ML Engineering</h1>
-        <div class="page-body">
-          <p class="lead">From LLM governance and ontology design to anomaly detection on live sensor data.</p>
-
-          <div class="card-grid">
-            <div class="card">
-              <div class="card-icon">LLM</div>
-              <h3>LLM Governance &amp; Security</h3>
-              <p>Own LLM security, usage policy, model updates, and governance for the entire eMoldino organization (~40 people). Define approved tools, data-handling rules, and access controls.</p>
-            </div>
-            <div class="card">
-              <div class="card-icon">ONT</div>
-              <h3>Ontology &amp; Data Grounding</h3>
-              <p>Designed the ontology and data-integrity layer that grounds LLMs on user-entered and live manufacturing data, reducing inconsistent or hallucinated answers.</p>
-            </div>
-            <div class="card">
-              <div class="card-icon">PIP</div>
-              <h3>Data Pipeline &amp; Analytics</h3>
-              <p>Built and maintain the pipeline from factory hardware through MySQL into Snowflake and Python, powering analytics and predictive models on 50M+ row datasets.</p>
-            </div>
-          </div>
-
-          <h2 class="section-heading">Signature Projects</h2>
-          <div class="project-list">
-            <div class="project-item">
-              <span class="project-name">eMoldino LLM Platform</span>
-              <span class="project-desc">5 production microservices and internal tools, POC-to-MVP iterations, government research with German PhD partners</span>
-              <span class="project-tech">Python, Snowflake, MySQL, Docker</span>
-            </div>
-            <div class="project-item">
-              <span class="project-name">Smart Factory Anomaly Detection</span>
-              <span class="project-desc">CNN chatter detection from real-time electrical-current data + XGBoost/LSTM ensemble for a 500M KRW government R&D contract</span>
-              <span class="project-tech">TensorFlow, Scikit-learn, XGBoost, Flask API</span>
-            </div>
-            <div class="project-item">
-              <span class="project-name">Machine Vision PoC</span>
-              <span class="project-desc">Real-time image/video processing for a 300M KRW government project (EZGEO)</span>
-              <span class="project-tech">OpenCV, Deep Learning, Python</span>
-            </div>
-          </div>
-
-          <h2 class="section-heading">Skills</h2>
-          <div class="skills-columns">
-            <div class="skill-group">
-              <h3>LLM / GenAI</h3>
-              <div class="tag-cloud">
-                <span class="tag">LLM Governance</span>
-                <span class="tag">LLM Security</span>
-                <span class="tag">Ontology Design</span>
-                <span class="tag">Data Integrity</span>
-                <span class="tag">Model Updates</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <h3>ML / DL</h3>
-              <div class="tag-cloud">
-                <span class="tag">TensorFlow</span>
-                <span class="tag">Scikit-learn</span>
-                <span class="tag">XGBoost</span>
-                <span class="tag">LSTM</span>
-                <span class="tag">CNN</span>
-                <span class="tag">Anomaly Detection</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <h3>Data &amp; Platform</h3>
-              <div class="tag-cloud">
-                <span class="tag">Python</span>
-                <span class="tag">Pandas / NumPy</span>
-                <span class="tag">SQL</span>
-                <span class="tag">Snowflake</span>
-                <span class="tag">MySQL</span>
-                <span class="tag">Docker</span>
-                <span class="tag">Flask</span>
-                <span class="tag">Linux</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <h3>Software Engineering</h3>
-              <div class="tag-cloud">
-                <span class="tag">Django</span>
-                <span class="tag">Java / Spring</span>
-                <span class="tag">JavaScript</span>
-                <span class="tag">OpenCV</span>
-                <span class="tag">Git</span>
-                <span class="tag">REST APIs</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <h3>Domain</h3>
-              <div class="tag-cloud">
-                <span class="tag">Injection Molding / Tooling</span>
-                <span class="tag">CNC Machining</span>
-                <span class="tag">PPAP</span>
-                <span class="tag">ERP</span>
-                <span class="tag">Supply Chain</span>
-                <span class="tag">Smart Factory</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="page page-content" id="page-projects">
-      <div class="page-inner">
-        <h1 class="page-title">Projects</h1>
-        <div class="page-body">
-          <p class="lead">Tools and applications I have built and shipped.</p>
-
-          <!-- SkillChart -->
-          <div class="project-showcase">
-            <div class="project-showcase-header">
-              <div class="project-showcase-title">
-                <h2>SkillChart</h2>
-                <div class="project-showcase-links">
-                  <a href="https://skillchart.onrender.com/" target="_blank" rel="noopener" class="btn">Live Demo</a>
-                  <a href="https://github.com/KyeongsupChoi/SkillChart" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
-                </div>
-              </div>
-              <p class="project-showcase-desc">A developer skills evaluation tool with interactive rubrics for Backend, Data Science, Python, SQL, and LLM proficiency. Built for interviews, self-assessment, and clearly communicating technical expertise.</p>
-            </div>
-
-            <div class="project-showcase-features">
-              <div class="card">
-                <div class="card-icon">5</div>
-                <h3>Skill Domains</h3>
-                <p>Backend, Data Science, Python, SQL, and LLM/AI -- each with proficiency levels from Beginner to Expert.</p>
-              </div>
-              <div class="card">
-                <div class="card-icon">%</div>
-                <h3>Real-Time Scoring</h3>
-                <p>Toggle skills on/off to calculate proficiency scores with animated progress bars and color-coded badges.</p>
-              </div>
-              <div class="card">
-                <div class="card-icon">UI</div>
-                <h3>Modern Interface</h3>
-                <p>Gradient design, smooth transitions, responsive layout, and intuitive tab navigation across all devices.</p>
-              </div>
-            </div>
-
-            <div class="project-showcase-stack">
-              <h3>Tech Stack</h3>
-              <div class="tag-cloud">
-                <span class="tag">React 18</span>
-                <span class="tag">JavaScript</span>
-                <span class="tag">Custom CSS</span>
-                <span class="tag">Create React App</span>
-                <span class="tag">Render</span>
-              </div>
-            </div>
-
-            <div class="project-showcase-preview">
-              <iframe src="https://skillchart.onrender.com/" title="SkillChart Live Preview" class="project-iframe" loading="lazy"></iframe>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- SPEAKING -->
-    <section class="page page-content" id="page-speaking">
-      <div class="page-inner">
-        <h1 class="page-title">Speaking</h1>
-        <div class="page-body">
-          <p class="lead">Sharing knowledge on AI, developer careers, and the intersection of technology and education.</p>
-
-          <h2 class="section-heading">Dev Korea 2026</h2>
-          <div class="event-list">
-            <div class="event-item">
-              <div class="event-date">
-                <span class="event-month">SEP</span>
-                <span class="event-day">01</span>
-              </div>
-              <div class="event-info">
-                <h3>AI: The Fixed Origins, Current Trends, and How Developers Can Adapt</h3>
-                <p>Dev Korea -- 100+ attendees</p>
-                <p class="event-note">Developer-focused talk on career adaptation to AI</p>
-              </div>
-            </div>
-            <div class="event-item">
-              <div class="event-date">
-                <span class="event-month">OCT</span>
-                <span class="event-day">29</span>
-              </div>
-              <div class="event-info">
-                <h3>AI: Clarity Amongst Hype, Uncertainty, and Instability</h3>
-                <p>Dev Korea -- 100+ attendees</p>
-                <p class="event-note">Separating real AI capability from hype</p>
-              </div>
-            </div>
-            <div class="event-item">
-              <div class="event-date">
-                <span class="event-month">NOV</span>
-                <span class="event-day">&mdash;</span>
-              </div>
-              <div class="event-info">
-                <h3>AI in Schools: How to Teach, Learn, and Build with AI</h3>
-                <p>Dev Korea -- 100+ attendees</p>
-                <p class="event-note">Co-presented with Jinah</p>
-              </div>
-            </div>
-          </div>
-
-          <h2 class="section-heading">Topics</h2>
-          <div class="tag-cloud">
-            <span class="tag">AI for Developers</span>
-            <span class="tag">LLM in Enterprise</span>
-            <span class="tag">Career Adaptation</span>
-            <span class="tag">AI in Education</span>
-            <span class="tag">Manufacturing AI</span>
-            <span class="tag">Community Building</span>
-          </div>
-
-          <div class="cta-section">
-            <p>Interested in having me speak at your event? I cover AI, developer career growth, community building, and industrial AI.</p>
-            <a href="#" class="btn" data-page-link="contact">Get in Touch</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MUSIC -->
-    <section class="page page-content" id="page-music">
-      <div class="page-inner page-inner-music">
-        <h1 class="page-title">Music</h1>
-        <div class="page-body">
-          <p class="lead">HELIX -- 12 tracks. Where code meets culture.</p>
-
-          <!-- Album Hero: cover image -->
-          <div class="album-hero">
-            <img src="src/images/KakaoTalk_20261124_142258131.png" alt="HELIX -- 12 Tracks, 1 Out, 11 Loading" class="album-hero-img">
-          </div>
-
-          <!-- Single: Out Now -->
-          <div class="single-spotlight">
-            <div class="single-art">
-              <img src="src/images/KakaoTalk_20261124_142258131_02.png" alt="한잔따 -- HELIX feat. Jessica Ko -- Out Now" class="single-art-img">
-            </div>
-            <div class="single-info">
-              <span class="single-badge">OUT NOW</span>
-              <h2 class="single-title">한잔따</h2>
-              <p class="single-artist">HELIX feat. Jessica Ko</p>
-              <p class="single-desc">Track 01 / 12. The first single from the upcoming HELIX album. Available on Spotify, Apple Music, and YouTube.</p>
-              <div class="single-links">
-                <a href="#" class="btn">Spotify</a>
-                <a href="#" class="btn btn-outline">Apple Music</a>
-                <a href="#" class="btn btn-outline">YouTube</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Full Tracklist -->
-          <h2 class="section-heading">Tracklist</h2>
-          <div class="tracklist-hero">
-            <img src="src/images/KakaoTalk_20261124_142258131_01.png" alt="HELIX full tracklist" class="tracklist-img">
-          </div>
-
-          <div class="tracklist">
-            <div class="track track-out">
-              <span class="track-num">01</span>
-              <span class="track-name">한잔따</span>
-              <span class="track-status track-status-out">OUT NOW</span>
-            </div>
-            <div class="track">
-              <span class="track-num">02</span>
-              <span class="track-name">건방진맨</span>
-              <span class="track-status">SOON</span>
-            </div>
-            <div class="track">
-              <span class="track-num">03</span>
-              <span class="track-name">Digital Ghost</span>
-              <span class="track-status">SOON</span>
-            </div>
-            <div class="track track-wip">
-              <span class="track-num">04</span>
-              <span class="track-name">Afterlife</span>
-              <span class="track-status track-status-wip">IN PROGRESS</span>
-            </div>
-            <div class="track">
-              <span class="track-num">05</span>
-              <span class="track-name">Sin or Feel</span>
-              <span class="track-status">SOON</span>
-            </div>
-            <div class="track">
-              <span class="track-num">06</span>
-              <span class="track-name">Summer in Mexico</span>
-              <span class="track-status">SOON</span>
-            </div>
-            <div class="track">
-              <span class="track-num">07</span>
-              <span class="track-name">Just Vibes</span>
-              <span class="track-status">SOON</span>
-            </div>
-            <div class="track">
-              <span class="track-num">08</span>
-              <span class="track-name">Misunderstood</span>
-              <span class="track-status">SOON</span>
-            </div>
-            <div class="track">
-              <span class="track-num">09</span>
-              <span class="track-name">Smoke</span>
-              <span class="track-status">SOON</span>
-            </div>
-            <div class="track">
-              <span class="track-num">10</span>
-              <span class="track-name">Ocean's Lullaby</span>
-              <span class="track-status">SOON</span>
-            </div>
-            <div class="track">
-              <span class="track-num">11</span>
-              <span class="track-name">Incarnum</span>
-              <span class="track-status">SOON</span>
-            </div>
-            <div class="track">
-              <span class="track-num">12</span>
-              <span class="track-name">Winter Song</span>
-              <span class="track-status">SOON</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- COMMUNITY -->
-    <section class="page page-content" id="page-community">
-      <div class="page-inner">
-        <h1 class="page-title">Community</h1>
-        <div class="page-body">
-          <p class="lead">Eight years of building spaces where developers connect, learn, and grow.</p>
-
-          <div class="community-hero">
-            <div class="community-org">
-              <h2>freeCodeCamp Korea</h2>
-              <p class="community-role">Organizer / Admin -- 2018 to Present</p>
-            </div>
-          </div>
-
-          <div class="card-grid">
-            <div class="card">
-              <div class="card-icon">1,100</div>
-              <h3>Meetup Members</h3>
-              <p>Weekly in-person meetups (10-20 attendees) offering networking, career advice, and tech insights to developers in Korea.</p>
-            </div>
-            <div class="card">
-              <div class="card-icon">850</div>
-              <h3>Discord Members</h3>
-              <p>Moderating discussion on IT news, AI trends, careers, and life in Korea.</p>
-            </div>
-            <div class="card">
-              <div class="card-icon">2</div>
-              <h3>Sub-Chapters Launched</h3>
-              <p>Recruited and supported organizers to launch independent freeCodeCamp chapters in Busan and Ulsan.</p>
-            </div>
-          </div>
-
-          <h2 class="section-heading">Also Active With</h2>
-          <div class="project-list">
-            <div class="project-item">
-              <span class="project-name">Dev Korea</span>
-              <span class="project-desc">Speaker and volunteer. 3 AI talks in 2026, each to 100+ developers.</span>
-              <span class="project-tech">Speaking</span>
-            </div>
-            <div class="project-item">
-              <span class="project-name">CodeSeoul</span>
-              <span class="project-desc">Talks and volunteer contributions to the Seoul developer community.</span>
-              <span class="project-tech">Volunteer</span>
-            </div>
-          </div>
-
-          <blockquote class="testimonial">
-            "Eight years of consistency is the strongest counter to any question about commitment. Growing a community, recruiting organizers, and spinning out regional chapters are management skills in action."
-            <cite>-- Career Profile Note</cite>
-          </blockquote>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXPERIENCE -->
-    <section class="page page-content" id="page-experience">
-      <div class="page-inner">
-        <h1 class="page-title">Experience</h1>
-        <div class="page-body">
-          <p class="lead">4+ years in manufacturing tech, 2.5+ years in dedicated AI/ML roles.</p>
-
-          <div class="timeline">
-
-            <div class="timeline-item timeline-current">
-              <div class="timeline-marker"></div>
-              <div class="timeline-content">
-                <div class="timeline-header">
-                  <h3>AI/ML Engineer</h3>
-                  <span class="timeline-company">eMoldino -- Seoul</span>
-                  <span class="timeline-date">Apr 2025 -- Present</span>
-                </div>
-                <ul class="timeline-bullets">
-                  <li>Own LLM security, usage policy, model updates, and governance for the entire ~40-person organization.</li>
-                  <li>Designed the ontology and data-integrity layer that grounds LLMs on user-entered and live manufacturing data.</li>
-                  <li>Built and maintain the data pipeline from factory hardware through MySQL into Snowflake and Python (50M+ rows).</li>
-                  <li>Develop and operate 5 production microservices and internal tools.</li>
-                  <li>Drive POC-to-MVP iterations, turning Product/Sales/Marketing requirements into technical specs.</li>
-                  <li>Engineering contributor to a government-funded research project with German PhD researchers; lead bilingual (KR/EN) coordination.</li>
-                  <li>On call for critical incidents: live sales-demo support, security incident response, urgent feature delivery.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="timeline-marker"></div>
-              <div class="timeline-content">
-                <div class="timeline-header">
-                  <h3>Overseas Business Sales Manager</h3>
-                  <span class="timeline-company">Donghae Machinery</span>
-                  <span class="timeline-date">Aug 2024 -- Mar 2025</span>
-                </div>
-                <ul class="timeline-bullets">
-                  <li>Managed PPAP documentation, RFQs, ERP master data, and EXW logistics for international clients including JLG.</li>
-                  <li>Gained direct knowledge of factory operations, supply chain, and manufacturing processes.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="timeline-marker"></div>
-              <div class="timeline-content">
-                <div class="timeline-header">
-                  <h3>Data Scientist</h3>
-                  <span class="timeline-company">Citek System</span>
-                  <span class="timeline-date">Mar 2023 -- Nov 2023</span>
-                </div>
-                <ul class="timeline-bullets">
-                  <li>Delivered the anomaly-detection engine for a 500M KRW government smart-factory R&D contract.</li>
-                  <li>Built a CNN that detects machining chatter from real-time electrical-current data.</li>
-                  <li>Developed an XGBoost + LSTM ensemble served through a Flask API.</li>
-                  <li>Kept the client on contract through project completion.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="timeline-marker"></div>
-              <div class="timeline-content">
-                <div class="timeline-header">
-                  <h3>Early Career: Software Engineering</h3>
-                  <span class="timeline-company">Multiple Companies</span>
-                  <span class="timeline-date">Oct 2020 -- Nov 2022</span>
-                </div>
-                <ul class="timeline-bullets">
-                  <li><strong>EZGEO</strong> (Jul-Nov 2022): Fullstack developer on a 300M KRW machine-vision government project. OpenCV, real-time image/video processing.</li>
-                  <li><strong>GSF System</strong> (Jan-Jun 2022): Associate researcher. Built dashboard MVP for a CES Innovation Award product line.</li>
-                  <li><strong>Haemilsoft</strong> (Mar-Sep 2021): Junior fullstack developer. Java/Spring MVC on 400M KRW SI contracts.</li>
-                  <li><strong>Freelance</strong> (Oct 2020 - Mar 2021): Frontend development, PayPal API integration.</li>
-                </ul>
-              </div>
-            </div>
-
-          </div>
-
-          <h2 class="section-heading">Certifications</h2>
-          <div class="tag-cloud">
-            <span class="tag">DataCamp Data Science Certificate</span>
-            <span class="tag">TOEIC 990</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="page page-content" id="page-contact">
-      <div class="page-inner">
-        <h1 class="page-title">Contact</h1>
-        <div class="page-body">
-          <p class="lead">Let's connect -- whether it's about AI engineering, speaking, or community.</p>
-          <div class="contact-grid">
-            <div class="contact-info">
-              <div class="contact-item">
-                <h3>Speaking &amp; Events</h3>
-                <p>For conference talks, meetup presentations, and workshop requests.</p>
-              </div>
-              <div class="contact-item">
-                <h3>AI / Engineering</h3>
-                <p>For project collaboration, consulting, and job opportunities.</p>
-              </div>
-              <div class="contact-item">
-                <h3>Community</h3>
-                <p>freeCodeCamp Korea, Dev Korea, CodeSeoul, or starting a new chapter.</p>
-              </div>
-              <div class="contact-item">
-                <h3>Connect</h3>
-                <a href="https://linkedin.com/in/kyeongsup-choi" target="_blank" rel="noopener">LinkedIn</a>
-              </div>
-            </div>
-            <form class="contact-form" id="contactForm">
-              <input type="text" placeholder="Name" required>
-              <input type="email" placeholder="Email" required>
-              <select>
-                <option value="" disabled selected>What is this about?</option>
-                <option value="speaking">Speaking Engagement</option>
-                <option value="ai">AI / Engineering Collaboration</option>
-                <option value="job">Job Opportunity</option>
-                <option value="community">Community / freeCodeCamp</option>
-                <option value="other">Other</option>
-              </select>
-              <textarea placeholder="Your message..." rows="5" required></textarea>
-              <button type="submit" class="btn">Send Message</button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <script src="src/js/main.js"></script>
+// intro sequence
+const intro=document.getElementById('intro'),stage=intro.querySelector('.stage');
+const lis=[...document.querySelectorAll('#words li')],bs=[...document.querySelectorAll('#coffee b')];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// 3D mug (three.js); falls back to the flat SVG cup if WebGL or the library is unavailable
+const mug=(()=>{
+  const el=document.getElementById('mug');let R,sc,cam,g,tex,cg,base,paint,raf=0;
+  const ripple=s=>{const p=cg.attributes.position.array;for(let i=0;i<p.length;i+=3){const r=Math.hypot(base[i],base[i+1]);p[i+2]=.025*Math.sin(r*20-s*1.2)*Math.sqrt(Math.max(0,1-r/.945))}cg.attributes.position.needsUpdate=true;cg.computeVertexNormals()};
+  const size=()=>{const w=el.clientWidth||300;R.setSize(w,w,false)};
+  const init=()=>{
+    if(R)return true;if(!window.THREE)return false;
+    try{R=new THREE.WebGLRenderer({canvas:el,antialias:true,alpha:true})}catch(e){return false}
+    R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.outputEncoding=THREE.sRGBEncoding;
+    sc=new THREE.Scene();cam=new THREE.PerspectiveCamera(32,1,.1,50);cam.position.set(0,4.9,6.1);cam.lookAt(0,.95,0);
+    sc.add(new THREE.HemisphereLight(0xffffff,0x0c4f3e,.75));
+    const key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(3,5,4);sc.add(key);
+    const rim=new THREE.DirectionalLight(0x14f2bd,.8);rim.position.set(-4,2,-3);sc.add(rim);
+    const top=new THREE.PointLight(0xffffff,.9,12);top.position.set(-1,4.5,2.5);sc.add(top);
+    g=new THREE.Group();sc.add(g);
+    const white=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.28,metalness:0});
+    const P=[[0,0],[.88,0],[.97,.03],[1,.14],[1.05,2.1],[1.04,2.17],[1,2.2],[.95,2.16],[.91,.3],[0,.3]].map(([x,y])=>new THREE.Vector2(x,y));
+    g.add(new THREE.Mesh(new THREE.LatheGeometry(P,72),white));
+    const hdl=new THREE.Mesh(new THREE.TorusGeometry(.52,.13,24,48,Math.PI),white);hdl.rotation.z=-Math.PI/2;hdl.position.set(.98,1.15,0);g.add(hdl);
+    const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+    const gr=x.createRadialGradient(128,128,10,128,128,128);gr.addColorStop(0,'#5c3520');gr.addColorStop(.82,'#3a2011');gr.addColorStop(.93,'#8a5a36');gr.addColorStop(1,'#6b4127');
+    paint=t=>{x.fillStyle=gr;x.fillRect(0,0,256,256);for(let k=0;k<5;k++){const r=(t*10+k*25.6)%128,a=.2*Math.sin(Math.PI*r/128);x.strokeStyle=`rgba(214,166,122,${a.toFixed(3)})`;x.lineWidth=2+r/50;x.beginPath();x.arc(128,128,r,0,Math.PI*2);x.stroke()}};paint(0);
+    tex=new THREE.CanvasTexture(c);tex.encoding=THREE.sRGBEncoding;tex.center.set(.5,.5);
+    const cof=new THREE.Mesh(new THREE.RingGeometry(.001,.945,96,32),new THREE.MeshStandardMaterial({map:tex,roughness:.05,metalness:0}));
+    cof.rotation.x=-Math.PI/2;cof.position.y=1.9;g.add(cof);
+    cg=cof.geometry;base=cg.attributes.position.array.slice();ripple(0);
+    const glow=new THREE.Mesh(new THREE.CircleGeometry(1.5,48),new THREE.MeshBasicMaterial({color:0x14f2bd,transparent:true,opacity:.16}));
+    glow.rotation.x=-Math.PI/2;glow.position.y=-.02;sc.add(glow);
+    size();addEventListener('resize',size);document.getElementById('cup').classList.add('on');return true;
+  };
+  const frame=t=>{const s=t/1000;g.rotation.y=.4+s*.22;g.position.y=Math.sin(s*1.2)*.05;ripple(s);paint(s);tex.needsUpdate=true;R.render(sc,cam);raf=requestAnimationFrame(frame)};
+  return{start(){if(!init())return;cancelAnimationFrame(raf);size();if(reduce){g.rotation.y=.4;R.render(sc,cam);return}raf=requestAnimationFrame(frame)},stop(){cancelAnimationFrame(raf)}};
+})();
+let timers=[];
+const at=(ms,f)=>timers.push(setTimeout(f,ms));
+const close=()=>{timers.forEach(clearTimeout);mug.stop();intro.classList.add('gone');document.getElementById('replay').focus({preventScroll:true})};
+const play=()=>{
+  timers.forEach(clearTimeout);timers=[];mug.start();
+  intro.classList.remove('gone');stage.classList.remove('dim','show');
+  lis.forEach(l=>l.classList.remove('in'));bs.forEach(b=>b.classList.remove('in'));
+  if(reduce){lis.forEach(l=>l.classList.add('in'));stage.classList.add('dim','show');bs.forEach(b=>b.classList.add('in'));return}
+  lis.forEach((l,i)=>at(200+i*260,()=>l.classList.add('in')));
+  at(1700,()=>stage.classList.add('dim'));          // highlight C O F E + last e
+  at(2500,()=>stage.classList.add('show'));         // cup
+  bs.forEach((b,n)=>at(2800+n*200,()=>b.classList.add('in')));
+  at(6200,close);
+};
+document.getElementById('enter').onclick=close;
+document.getElementById('replay').onclick=play;
+intro.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+play();
+}
+</script>
 </body>
 </html>
